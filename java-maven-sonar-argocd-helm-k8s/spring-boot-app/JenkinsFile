@@ -24,7 +24,7 @@ pipeline {
         withCredentials([string(credentialsId: 'sonarqube', variable: 'SONAR_TOKEN')]) {
             sh '''
                 mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar \
-                -Dsonar.host.url=http://http://98.93.126.67:9000 \
+                -Dsonar.host.url=http://98.93.126.67:9000 \
                 -Dsonar.token=$SONAR_TOKEN
             '''
         }
