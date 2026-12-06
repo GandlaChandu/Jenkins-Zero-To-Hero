@@ -35,23 +35,32 @@ stage('SonarQube Analysis') {
     }
 } 
 
-stage('Docker Debug') {
+stage('Docker Investigation') {
     steps {
         sh '''
+            echo "===== HOSTNAME ====="
+            hostname
+
             echo "===== USER ====="
             whoami
 
-            echo "===== DOCKER PATH ====="
-            which docker
+            echo "===== PATH ====="
+            echo $PATH
+
+            echo "===== DOCKER LOCATION ====="
+            which -a docker
+
+            echo "===== DOCKER BINARY ====="
+            readlink -f $(which docker)
 
             echo "===== DOCKER VERSION ====="
-            docker version
+            /usr/bin/docker --version
 
-            echo "===== DOCKER ENVIRONMENT ====="
-            printenv | sort | grep -i docker || true
+            echo "===== DEFAULT VERSION ====="
+            docker --version
 
-            echo "===== DOCKER API ====="
-            docker version --format "Client API: {{.Client.APIVersion}}"
+            echo "===== FILE INFORMATION ====="
+            ls -l /usr/bin/docker
         '''
     }
 }
