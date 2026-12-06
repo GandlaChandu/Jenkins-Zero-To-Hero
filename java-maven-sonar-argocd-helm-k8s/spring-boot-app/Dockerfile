@@ -1,13 +1,17 @@
-# You can change this base image to anything else
-# But make sure to use the correct version of Java
-FROM adoptopenjdk/openjdk11:alpine-jre
 
-# Simply the artifact path
-ARG artifact=target/spring-boot-web.jar
+# Stage 1: Get the updated Docker CLI
+FROM docker:29-cli AS dockercli
 
-WORKDIR /opt/app
+# Stage 2: Keep your existing Maven + Java agent image
+FROM abhishekf5/maven-abhishek-docker-agent:v1
 
-COPY ${artifact} app.jar
+USER root
 
-# This should not be changed
-ENTRYPOINT ["java","-jar","app.jar"]
+# Copy the updated Docker CLI into the existing agent
+COPY --from=dockercli /usr/local/bin/docker /usr/local/bin/docker
+
+# Verify the Docker CLI
+RUN /usr/local/bin/docker --version
+
+# Keep root as the agent user
+USER root
