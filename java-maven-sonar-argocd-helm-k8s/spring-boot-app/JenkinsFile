@@ -12,6 +12,28 @@ pipeline {
         //git branch: 'main', url: 'https://github.com/iam-veeramalla/Jenkins-Zero-To-Hero.git'
       }
     }
+stage('Inspect Docker Agent') {
+    steps {
+        sh '''
+            echo "===== OS DETAILS ====="
+            cat /etc/os-release
+
+            echo "===== PACKAGE MANAGER ====="
+            command -v apk || true
+            command -v apt-get || true
+            command -v yum || true
+
+            echo "===== JAVA VERSION ====="
+            java -version
+
+            echo "===== MAVEN VERSION ====="
+            mvn -version
+
+            echo "===== DOCKER VERSION ====="
+            docker version
+        '''
+    }
+}
   stage('Environment Check') {
     steps {
         sh '''
