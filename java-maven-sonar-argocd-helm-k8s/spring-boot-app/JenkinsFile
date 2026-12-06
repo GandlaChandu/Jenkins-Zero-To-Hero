@@ -33,6 +33,27 @@ stage('SonarQube Analysis') {
             }
         }
     }
+} 
+
+stage('Docker Debug') {
+    steps {
+        sh '''
+            echo "===== USER ====="
+            whoami
+
+            echo "===== DOCKER PATH ====="
+            which docker
+
+            echo "===== DOCKER VERSION ====="
+            docker version
+
+            echo "===== DOCKER ENVIRONMENT ====="
+            printenv | sort | grep -i docker || true
+
+            echo "===== DOCKER API ====="
+            docker version --format "Client API: {{.Client.APIVersion}}"
+        '''
+    }
 }
 
     stage('Build and Push Docker Image') {
