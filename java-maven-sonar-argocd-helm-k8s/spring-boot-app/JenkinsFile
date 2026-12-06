@@ -12,6 +12,26 @@ pipeline {
         //git branch: 'main', url: 'https://github.com/iam-veeramalla/Jenkins-Zero-To-Hero.git'
       }
     }
+  stage('Environment Check') {
+    steps {
+        sh '''
+            echo "===== HOSTNAME ====="
+            hostname
+
+            echo "===== PID 1 ====="
+            ps -p 1 -f
+
+            echo "===== DOCKER SOCKET ====="
+            ls -l /var/run/docker.sock || true
+
+            echo "===== CGROUP ====="
+            cat /proc/1/cgroup
+
+            echo "===== JENKINS VARIABLES ====="
+            env | grep -E 'JENKINS|NODE_NAME|EXECUTOR' || true
+        '''
+    }
+}
     stage('Build and Test') {
       steps {
         sh 'docker --version'
