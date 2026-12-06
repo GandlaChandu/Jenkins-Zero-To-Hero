@@ -32,6 +32,26 @@ pipeline {
         '''
     }
 }
+stage('Identify Execution Environment') {
+    steps {
+        sh '''
+            echo "===== PID 1 ====="
+            ps -p 1 -f
+
+            echo "===== CGROUP ====="
+            cat /proc/1/cgroup
+
+            echo "===== MOUNT NAMESPACE ====="
+            readlink /proc/1/ns/mnt
+
+            echo "===== DOCKER SOCKET ====="
+            ls -l /var/run/docker.sock || true
+
+            echo "===== JENKINS VARIABLES ====="
+            env | grep -E 'NODE_NAME|EXECUTOR|JENKINS_URL' || true
+        '''
+    }
+}
     stage('Build and Test') {
       steps {
         sh 'docker --version'
